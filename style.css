@@ -39,7 +39,7 @@ body:not(.revealed) #snow { z-index: 10; }
     url(img/village.webp) center 40% / cover no-repeat, #dfe4e8;
   transition: opacity .9s ease; }
 #intro.gone { opacity: 0; pointer-events: none; }
-#open { display: flex; flex-direction: column; align-items: center; gap: 4.5vh; margin-top: -30vh; perspective: 900px; -webkit-tap-highlight-color: transparent; }
+#open { display: flex; flex-direction: column; align-items: center; margin-top: -30vh; -webkit-tap-highlight-color: transparent; }
 .flake-wrap { position: relative; display: block; width: min(40vw, 190px); aspect-ratio: 331 / 365; transform-style: preserve-3d; }
 .big-flake { width: 100%; display: block; animation: twinkle 3.2s ease-in-out infinite;
   filter: drop-shadow(0 3px 6px rgba(55,66,78,.45)) drop-shadow(0 8px 22px rgba(70,84,98,.35)); }
@@ -55,16 +55,17 @@ body:not(.revealed) #snow { z-index: 10; }
 @keyframes glint { 0% { background-position: 120% 0; } 35%, 100% { background-position: -20% 0; } }
 .tap { font-family: "Noto Serif Display", Georgia, serif; font-style: italic; font-size: clamp(17px, 4.6vw, 22px);
   letter-spacing: .04em; color: #5d6873; padding: 8px 20px; border-radius: 999px;
+  position: absolute; left: 50%; bottom: max(9vh, 56px); transform: translateX(-50%); white-space: nowrap;
   background: rgba(250,251,252,.62); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
   box-shadow: 0 2px 14px rgba(90,105,120,.15); animation: breathe 2.6s ease-in-out infinite; }
-@keyframes breathe { 50% { opacity: .5; } }
+@keyframes breathe { 50% { opacity: .75; } }
 
 /* μισό γύρισμα */
 #open.turn .flake-wrap { animation: halfturn 1.25s cubic-bezier(.45,.05,.3,1) forwards; }
 #open.turn .tap { animation: none; opacity: 0; transition: opacity .4s; }
 @keyframes halfturn {
-  0% { transform: rotateY(0) rotate(0) scale(1); }
-  100% { transform: rotateY(180deg) rotate(30deg) scale(1.18); }
+  0% { transform: perspective(900px) rotateY(0) rotate(0) scale(1); }
+  100% { transform: perspective(900px) rotateY(180deg) rotate(30deg) scale(1.18); }
 }
 
 /* λευκή λάμψη, σαν πάγος που λιώνει σε τζάμι */
