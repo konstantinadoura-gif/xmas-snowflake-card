@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Καλά Χριστούγεννα</title>
+<meta name="description" content="Χριστουγεννιάτικες ευχές">
+<meta name="theme-color" content="#e4e9ed">
+<meta property="og:title" content="Καλά Χριστούγεννα!">
+<meta property="og:description" content="Ανοίξτε την κάρτα με τις ευχές μου">
+<meta property="og:image" content="og-snowflake.jpg">
+<link rel="icon" href="img/flake-crystal.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300;400&family=Mynerve&family=Noto+Serif+Display:ital,wght@1,300;1,400&display=swap" rel="stylesheet">
+<link rel="preload" href="img/flake-crystal.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<style id="doura-sign-css">.doura-sign{display:block;text-align:center;padding:18px 12px 22px;clear:both;position:relative;z-index:2;pointer-events:auto}.doura-sign img{display:block;margin:0 auto;width:76px;max-width:26vw;height:auto}.doura-sign a{display:inline-block;margin-top:5px;font:400 11px/1.4 Georgia,"Times New Roman",serif;letter-spacing:.16em;color:#8a939c;text-decoration:none}</style>
+</head>
+<body class="locked">
+<div id="snow" aria-hidden="true"></div>
+
+<main id="card" aria-live="polite">
+  <section class="hero">
+    <img class="corner" src="img/corner.webp" alt="" aria-hidden="true">
+    <div class="baubles" aria-hidden="true"><img src="img/baubles.webp" alt=""></div>
+    <div class="hero-text">
+      <h1 class="greet"></h1>
+      <p class="sal"></p>
+    </div>
+    <img class="gifts" src="img/gifts.webp" alt="" aria-hidden="true">
+    <button class="cue" type="button" aria-label="Κυλήστε"><span>Κυλήστε</span><i></i></button>
+  </section>
+
+  <section class="letter" id="letter"></section>
+
+  <section class="ending">
+    <p class="close wl"></p>
+    <p class="sig"></p>
+    <img class="bells" src="img/bells.webp" alt="" aria-hidden="true">
+    <button class="replay" type="button">↺ Από την αρχή</button>
+  </section>
+</main>
+
+<div class="doura-sign"><img src="doura-sign.webp" alt="DOURA Invitations Atelier" width="76" height="86" loading="lazy" decoding="async"><a href="tel:+35796364460">+357 96364460</a></div>
+
+<div id="intro">
+  <button id="open" type="button" aria-label="Tap to open your Christmas card">
+    <span class="flake-wrap"><img class="big-flake" src="img/flake-crystal.webp" alt=""><i class="glint"></i></span>
+    <span class="tap">Tap to open your Christmas card</span>
+  </button>
+</div>
+<div id="flash" aria-hidden="true"></div>
+<button id="mute" type="button" aria-label="Ήχος">♪</button>
+<audio id="music" src="audio/music.m4a" preload="auto" loop></audio>
+
+<script src="app.js"></script>
+</body>
+</html>
