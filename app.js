@@ -103,10 +103,18 @@ $('#mute').addEventListener('click', () => {
   muted = !muted; $('#mute').classList.toggle('off', muted);
   if (muted) music.pause(); else { music.play().catch(() => {}); fadeTo(0.8, 800); }
 });
-document.addEventListener('visibilitychange', () => {
-  if (!opened || muted) return;
-  if (document.hidden) music.pause(); else music.play().catch(() => {});
-});
+// η μουσική σταματά όταν ο επισκέπτης φεύγει από τη σελίδα (άλλη καρτέλα/εφαρμογή/παράθυρο, κλείσιμο)
+// και συνεχίζει όταν επιστρέψει
+function leave() { clearInterval(fadeT); music.pause(); }
+function back() {
+  if (!opened || muted || document.hidden || !document.hasFocus()) return;
+  music.volume = 0; music.play().then(() => fadeTo(0.8, 900)).catch(() => {});
+}
+document.addEventListener('visibilitychange', () => (document.hidden ? leave() : back()));
+addEventListener('pagehide', leave);
+addEventListener('blur', leave);
+addEventListener('focus', back);
+addEventListener('pageshow', back);
 
 /* ---------------- αποκάλυψη (~4 δευτ. μετά το πάτημα) ---------------- */
 let opened = false;
