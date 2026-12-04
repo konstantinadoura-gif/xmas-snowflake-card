@@ -121,6 +121,7 @@ let opened = false;
 async function open() {
   if (opened) return; opened = true;
   const btn = $('#open'), flash = $('#flash');
+  flash.hidden = false;
   startMusic();                                            // μέσα στο πάτημα (για iPhone)
   btn.classList.add('turn');                               // 0.00 μισό γύρισμα
   await wait(150); chime();                                // 0.15 καμπανάκι
@@ -137,8 +138,8 @@ async function open() {
   $('.greet').classList.add('shine');                      // η τελευταία ασημί λάμψη
   $('.sal').classList.add('on');
   await wait(900);
-  $('#intro').remove();
-  flash.remove();                                          // κανένα στρώμα πάνω από την κάρτα όταν κυλάει
+  $('#intro').hidden = true;
+  flash.hidden = true;                                     // κανένα στρώμα πάνω από την κάρτα όταν κυλάει
   document.body.classList.remove('locked');
   $('.cue').classList.add('on');
   $('#mute').classList.add('on');
@@ -178,4 +179,30 @@ applyTexts();
 snow();
 $('#open').addEventListener('click', open);
 $('.cue').addEventListener('click', () => $('#letter').scrollIntoView({ behavior: 'smooth' }));
-$('.replay').addEventListener('click', () => { scrollTo(0, 0); location.reload(); });
+$('.replay').addEventListener('click', restart);
+
+/* ---------------- «Από την αρχή»: χωρίς επαναφόρτωση ----------------
+   Ένα απαλό πέπλο σκεπάζει τη σελίδα, όλα επανέρχονται από κάτω του,
+   και το πέπλο φεύγει αποκαλύπτοντας πάλι τη χιονονιφάδα. */
+async function restart() {
+  const veil = $('#veil');
+  veil.classList.add('on');
+  fadeTo(0, 600);
+  await wait(650);
+  music.pause(); music.currentTime = 0;
+  document.body.classList.add('no-anim', 'locked');
+  document.body.classList.remove('revealed');
+  scrollTo(0, 0);
+  ['.cue', '#mute', '.sal', '.sig', '.bells', '.replay', '.doura-sign', '.greet .ch', '.w']
+    .forEach(sel => $$(sel).forEach(el => el.classList.remove('on')));
+  $('.greet').classList.remove('shine');
+  $('.baubles').classList.remove('drop');
+  $('#open').classList.remove('turn');
+  $('#flash').classList.remove('spread', 'melt');
+  const intro = $('#intro'); intro.hidden = false; intro.classList.remove('gone');
+  void document.body.offsetHeight;                         // εφαρμογή χωρίς transitions
+  document.body.classList.remove('no-anim');
+  opened = false;
+  await wait(120);
+  veil.classList.remove('on');
+}

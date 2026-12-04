@@ -154,6 +154,12 @@ body.revealed .gifts { opacity: 1; transform: none; }
 #mute.on { opacity: 1; pointer-events: auto; }
 #mute.off { text-decoration: line-through; color: #a3abb2; }
 
+#intro[hidden], #flash[hidden] { display: none; }
+#veil { position: fixed; inset: 0; z-index: 20; pointer-events: none; opacity: 0; transition: opacity .6s ease;
+  background: radial-gradient(70% 50% at 50% 45%, #fbfcfd, #e4e9ed); }
+#veil.on { opacity: 1; pointer-events: auto; }
+body.no-anim *, body.no-anim *::before, body.no-anim *::after { transition: none !important; }
+
 @media (prefers-reduced-motion: reduce) {
   .flake, .big-flake, .glint, .tap, .baubles.drop img { animation: none !important; }
 }
