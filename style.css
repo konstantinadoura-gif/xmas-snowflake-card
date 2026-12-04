@@ -30,18 +30,18 @@ body:not(.revealed) #snow { z-index: 10; }
 
 /* ---------------- πρώτη οθόνη ---------------- */
 #intro { position: fixed; inset: 0; z-index: 9; display: grid; place-items: center;
-  background: inherit; background:
-    radial-gradient(70% 50% at 50% 45%, #f3f6f8 0%, transparent 70%),
-    linear-gradient(180deg, #e8ecef, #d8dfe4);
+  background:
+    radial-gradient(55% 32% at 50% 42%, rgba(248,250,252,.55) 0%, transparent 70%),
+    url(img/village.webp) center 40% / cover no-repeat, #dfe4e8;
   transition: opacity .9s ease; }
 #intro.gone { opacity: 0; pointer-events: none; }
-#open { display: flex; flex-direction: column; align-items: center; gap: 6vh; perspective: 900px; -webkit-tap-highlight-color: transparent; }
+#open { display: flex; flex-direction: column; align-items: center; gap: 6vh; margin-top: -16vh; perspective: 900px; -webkit-tap-highlight-color: transparent; }
 .flake-wrap { position: relative; display: block; width: min(62vw, 300px); aspect-ratio: 331 / 365; transform-style: preserve-3d; }
 .big-flake { width: 100%; display: block; animation: twinkle 3.2s ease-in-out infinite;
-  filter: drop-shadow(0 6px 18px rgba(110,125,140,.35)); }
+  filter: drop-shadow(0 3px 6px rgba(55,66,78,.45)) drop-shadow(0 8px 22px rgba(70,84,98,.35)); }
 @keyframes twinkle {
-  0%, 100% { filter: drop-shadow(0 6px 18px rgba(110,125,140,.35)) brightness(1); }
-  50% { filter: drop-shadow(0 0 22px rgba(255,255,255,.95)) drop-shadow(0 6px 18px rgba(110,125,140,.3)) brightness(1.08); }
+  0%, 100% { filter: drop-shadow(0 3px 6px rgba(55,66,78,.45)) drop-shadow(0 8px 22px rgba(70,84,98,.35)) brightness(1); }
+  50% { filter: drop-shadow(0 3px 6px rgba(55,66,78,.4)) drop-shadow(0 0 20px rgba(255,255,255,.9)) brightness(1.06); }
 }
 /* μικρή λάμψη που περνά πάνω από τη χιονονιφάδα */
 .glint { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen;
@@ -50,7 +50,9 @@ body:not(.revealed) #snow { z-index: 10; }
   animation: glint 4.5s ease-in-out 1s infinite; }
 @keyframes glint { 0% { background-position: 120% 0; } 35%, 100% { background-position: -20% 0; } }
 .tap { font-family: "Noto Serif Display", Georgia, serif; font-style: italic; font-size: clamp(17px, 4.6vw, 22px);
-  letter-spacing: .04em; color: #6c7782; animation: breathe 2.6s ease-in-out infinite; }
+  letter-spacing: .04em; color: #5d6873; padding: 8px 20px; border-radius: 999px;
+  background: rgba(250,251,252,.62); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
+  box-shadow: 0 2px 14px rgba(90,105,120,.15); animation: breathe 2.6s ease-in-out infinite; }
 @keyframes breathe { 50% { opacity: .5; } }
 
 /* μισό γύρισμα */
