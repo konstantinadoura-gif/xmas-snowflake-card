@@ -130,6 +130,7 @@ async function open() {
   $('.sal').classList.add('on');
   await wait(900);
   $('#intro').remove();
+  flash.remove();                                          // κανένα στρώμα πάνω από την κάρτα όταν κυλάει
   document.body.classList.remove('locked');
   $('.cue').classList.add('on');
   $('#mute').classList.add('on');
